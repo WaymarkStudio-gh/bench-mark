@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+
+/* ----------------------------------------------------------------------------
+   Benchmark — design tokens
+   A warm, architectural palette: limestone paper, ink, a single clay accent.
+---------------------------------------------------------------------------- */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    Roboto, sans-serif;
+  --font-display: 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
+
+  --color-paper: #f4f1ea; /* page background — warm limestone */
+  --color-paper-2: #ece7db; /* recessed panels / hover */
+  --color-ink: #17150f; /* headings, high emphasis */
+  --color-body: #35322b; /* body copy */
+  --color-muted: #6b6456; /* secondary / captions */
+  --color-line: #ddd6c7; /* hairlines */
+  --color-clay: #a5522e; /* accent */
+  --color-clay-2: #c67d51; /* accent, lighter (on dark) */
+  --color-charcoal: #1b1912; /* dark visual panel */
+  --color-cream: #efeadf; /* text on charcoal */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-clay);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* Fine print-grain that lifts the flat background — sits above everything,
+   never intercepts pointer events, barely perceptible. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
